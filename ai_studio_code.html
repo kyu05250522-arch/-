@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>性格測驗</title>
+<style>
+  body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; color: #333; }
+  .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #0056b3; }
+  .question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+  .question:last-child { border-bottom: none; }
+  .question p { font-weight: bold; font-size: 1.1em; margin-bottom: 10px; }
+  .options label { display: block; margin-bottom: 8px; cursor: pointer; }
+  .options input[type="radio"] { margin-right: 10px; }
+  .score-section, .result-section { margin-top: 30px; padding-top: 20px; border-top: 2px solid #0056b3; }
+  .score-section h2, .result-section h2 { color: #0056b3; text-align: center; margin-bottom: 20px; }
+  .result-item { background-color: #e9f7ff; border-left: 5px solid; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+  .result-item.analyzer { border-color: #007bff; }
+  .result-item.leader { border-color: #dc3545; }
+  .result-item.caretaker { border-color: #ffc107; }
+  .result-item.dreamer { border-color: #6f42c1; }
+  .result-item h3 { margin-top: 0; color: #0056b3; }
+  .button-container { text-align: center; margin-top: 30px; }
+  button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; }
+  button:hover { background-color: #218838; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📝 性格測驗</h1>
+
+  <form id="personalityQuiz">
+    <div class="question">
+      <p>第1題：你週末最想做什麼？</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="A"> A. 看紀錄片或讀書充電</label>
+        <label><input type="radio" name="q1" value="B"> B. 安排活動，叫朋友一起出去玩</label>
+        <label><input type="radio" name="q1" value="C"> C. 陪家人或朋友、聊聊近況</label>
+        <label><input type="radio" name="q1" value="D"> D. 發呆、寫日記、聽音樂放空</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第2題：面對一個複雜的問題時，你的第一反應是？</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="A"> A. 分析問題，找出關鍵邏輯</label>
+        <label><input type="radio" name="q2" value="B"> B. 馬上採取行動，邊做邊調整</label>
+        <label><input type="radio" name="q2" value="C"> C. 問身邊的人他們怎麼看</label>
+        <label><input type="radio" name="q2" value="D"> D. 直覺會告訴我方向，先跟著感覺走</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第3題：你在團體中最常擔任什麼角色？</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="A"> A. 幫大家制定計畫與細節</label>
+        <label><input type="radio" name="q3" value="B"> B. 領導或推動大家前進</label>
+        <label><input type="radio" name="q3" value="C"> C. 默默照顧大家的情緒</label>
+        <label><input type="radio" name="q3" value="D"> D. 提出新點子，讓大家靈感爆棚</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第4題：別人最常給你的評價是？</p>
+      <div class="options">
+        <label><input type="radio" name="q4" value="A"> A. 冷靜聰明、理性</label>
+        <label><input type="radio" name="q4" value="B"> B. 有魄力、有想法</label>
+        <label><input type="radio" name="q4" value="C"> C. 好相處、值得信賴</label>
+        <label><input type="radio" name="q4" value="D"> D. 有創意、有點神秘</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第5題：你做決定時最在乎的是？</p>
+      <div class="options">
+        <label><input type="radio" name="q5" value="A"> A. 是否合理與可行</label>
+        <label><input type="radio" name="q5" value="B"> B. 是否有效且能解決問題</label>
+        <label><input type="radio" name="q5" value="C"> C. 是否會影響他人感受</label>
+        <label><input type="radio" name="q5" value="D"> D. 是否符合自己的心意</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第6題：你喜歡哪一種工作氛圍？</p>
+      <div class="options">
+        <label><input type="radio" name="q6" value="A"> A. 有明確流程與規則的</label>
+        <label><input type="radio" name="q6" value="B"> B. 節奏快、挑戰多的</label>
+        <label><input type="radio" name="q6" value="C"> C. 團隊合作氣氛好的</label>
+        <label><input type="radio" name="q6" value="D"> D. 自由彈性、創意為主的</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第7題：如果發生爭執，你會怎麼處理？</p>
+      <div class="options">
+        <label><input type="radio" name="q7" value="A"> A. 先釐清事實，再理性溝通</label>
+        <label><input type="radio" name="q7" value="B"> B. 直接談清楚，快刀斬亂麻</label>
+        <label><input type="radio" name="q7" value="C"> C. 盡量避免衝突、安撫氣氛</label>
+        <label><input type="radio" name="q7" value="D"> D. 冷靜下來寫信或用別的方式表達感受</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>第8題：你最常活在什麼樣的時空？</p>
+      <div class="options">
+        <label><input type="radio" name="q8" value="A"> A. 現實與邏輯中</label>
+        <label><input type="radio" name="q8" value="B"> B. 目標與未來中</label>
+        <label><input type="radio" name="q8" value="C"> C. 關係與人際中</label>
+        <label><input type="radio" name="q8" value="D"> D. 想像與情感中</label>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button type="button" onclick="calculateResult()">查看結果</button>
+    </div>
+  </form>
+
+  <div class="score-section">
+    <h2>✅ 計分方式：</h2>
+    <p>每題你選：</p>
+    <ul>
+      <li>A = 分析者 +1 分</li>
+      <li>B = 領導者 +1 分</li>
+      <li>C = 照顧者 +1 分</li>
+      <li>D = 夢想家 +1 分</li>
+    </ul>
+    <p>總共統計每個類型得了幾分，最多分的就是你的主導性格。</p>
+  </div>
+
+  <div class="result-section" id="quizResult" style="display: none;">
+    <h2>🧠 結果解析：</h2>
+    <div id="resultContent"></div>
+  </div>
+</div>
+
+<script>
+  function calculateResult() {
+    const form = document.getElementById('personalityQuiz');
+    const questions = form.querySelectorAll('.question');
+    let scores = { A: 0, B: 0, C: 0, D: 0 };
+    let allAnswered = true;
+
+    questions.forEach((question, index) => {
+      const selectedOption = form.querySelector(`input[name="q${index + 1}"]:checked`);
+      if (selectedOption) {
+        scores[selectedOption.value]++;
+      } else {
+        allAnswered = false;
+      }
+    });
+
+    if (!allAnswered) {
+      alert("請完成所有題目再查看結果！");
+      return;
+    }
+
+    let maxScore = 0;
+    let primaryType = [];
+    for (const type in scores) {
+      if (scores[type] > maxScore) {
+        maxScore = scores[type];
+        primaryType = [type];
+      } else if (scores[type] === maxScore) {
+        primaryType.push(type);
+      }
+    }
+
+    const resultContent = document.getElementById('resultContent');
+    resultContent.innerHTML = ''; // Clear previous results
+
+    if (primaryType.includes('A')) {
+      resultContent.innerHTML += `
+        <div class="result-item analyzer">
+          <h3>🟦 分析者 (A最多)</h3>
+          <p>你是個重視邏輯與秩序的人。凡事喜歡思考後再行動，不容易被情緒牽著走。你擅長規劃、分析，是團體中的穩定力量，但有時也容易給人過於理性的感覺。</p>
+        </div>
+      `;
+    }
+    if (primaryType.includes('B')) {
+      resultContent.innerHTML += `
+        <div class="result-item leader">
+          <h3>🟥 領導者 (B最多)</h3>
+          <p>你充滿能量與行動力，喜歡掌控局面、設定目標並完成它。你是天生的主導者，但要注意別忽略別人的感受。你最適合帶領團隊走出困境。</p>
+        </div>
+      `;
+    }
+    if (primaryType.includes('C')) {
+      resultContent.innerHTML += `
+        <div class="result-item caretaker">
+          <h3>🟨 照顧者 (C最多)</h3>
+          <p>你有一顆柔軟的心，總是關心他人、樂於付出。你是大家的「心靈支柱」，懂得傾聽與理解。但有時候要學會劃界限，保護自己也是一種成熟。</p>
+        </div>
+      `;
+    }
+    if (primaryType.includes('D')) {
+      resultContent.innerHTML += `
+        <div class="result-item dreamer">
+          <h3>🟪 夢想家 (D最多)</h3>
+          <p>你感受力豐富、創造力十足。世界對你來說不只是眼前的現實，還有內心的宇宙。你適合從事藝術、寫作、設計等表達性的事情，但要小心不要過度沉溺在情緒裡。</p>
+        </div>
+      `;
+    }
+
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('quizResult').scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
